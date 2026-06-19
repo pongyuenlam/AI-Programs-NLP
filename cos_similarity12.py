@@ -2,8 +2,11 @@ from sentence_transformers import SentenceTransformer
 import numpy as np
 import gradio as gr
 model = SentenceTransformer('BAAI/bge-m3')
+sentences=[]
 with open('sentences.txt', 'r', encoding='utf-8') as f:
-    sentences = [line.strip() for line in f.readlines() if line.strip()]
+    for line in f.readlines():
+        if line.strip():
+            sentences.append(line.strip())
 print("Computing sentence embeddings...")
 sentence_embeddings = model.encode(sentences)
 print("Sentence embeddings computed.")
@@ -14,7 +17,7 @@ def find_answer(user_question):
     question_embedding = model.encode(user_question)
     dot_product = np.dot(sentence_embeddings, question_embedding)
     dense_scores = dot_product / (np.linalg.norm(sentence_embeddings, axis=1) * np.linalg.norm(question_embedding))    
-    ranked_indices = np.argsort(dense_scores)[::-1]
+    ranked_indices = np.argsort(-dense_scores)
     top_index = ranked_indices[0]
     top_score = dense_scores[top_index]    
     if top_score > 0.5:

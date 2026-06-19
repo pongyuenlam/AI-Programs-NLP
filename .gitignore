@@ -1,0 +1,19 @@
+# Virtual environments
+.venv/
+env1/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# Archives
+*.zip
+
+# Editors
+.vscode/
+.idea/

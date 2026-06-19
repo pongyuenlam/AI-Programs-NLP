@@ -1,6 +1,6 @@
 # AI-Programs-NLP
 
-A collection of small Python scripts exploring core NLP concepts: cosine similarity, sentence embeddings, semantic search, WordNet, and text/unicode handling.
+A collection of small Python scripts exploring cosine similarity, sentence embeddings, and semantic search.
 
 ## Setup
 
@@ -29,21 +29,9 @@ pip install -r requirements.txt
 | `cos_similarity11.py` | Same as above, loading candidate sentences from a file. |
 | `cos_similarity12.py` | Gradio web UI for semantic sentence search over `sentences.txt`. |
 
-See [cos_similarity.md](cos_similarity.md) for the original write-up.
-
-### Ranking & utilities
-
-| Script | Description |
-| --- | --- |
-| `ranked_indices_01.py` | Ranks similarity scores by index using `np.argsort`. |
-| `ranked_indices_02.py` | Same ranking, using `np.argsort` + `np.flip` instead. |
-| `read_txt01.py` / `read_txt02.py` / `read_txt03.py` | Variations on reading and printing lines from a text file. |
-| `unicode01.py` / `unicode02.py` | Prints characters alongside their Unicode code points. |
-| `nltk01.py` | Looks up WordNet synsets, definitions, and examples for a word. |
-
 ### Data files
 
-`sentences.txt`, `sentences-fruits.txt`, `sentences-questions.txt`, and `sentences-restaurant.txt` provide sample sentences used by the cosine similarity and ranking scripts.
+`sentences.txt` provides the sample sentences used by `cos_similarity10.py`, `cos_similarity11.py`, and `cos_similarity12.py`.
 
 ## License
 
